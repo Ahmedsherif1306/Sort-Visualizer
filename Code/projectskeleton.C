@@ -1,8 +1,3 @@
-
-/* ============================================
-   PERSON 1: CONSTANTS, STRUCTS & ALGORITHM INFO
-   ============================================ */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -50,10 +45,6 @@ int readNumber()
     return number;
 }
 
-/* ============================================
-   PERSON 2: HELPER FUNCTIONS
-   ============================================ */
-
 // Reset operation counters
 void resetMetrics(struct Metrics *m)
 {
@@ -91,26 +82,50 @@ void swapElements(int *a, int *b, struct Metrics *metrics)
     metrics->assignments++;
 }
 
-/* ============================================
-   PERSON 3: ARRAY MANAGEMENT
-   ============================================ */
-
 // Generate a random array
 void generateRandomArray(int arr[], int *n)
 {
-    // Write your code here
+    printf("Enter array size (1 to %d): ", MAX_SIZE);
+    *n = readNumber();
+
+    if (*n < 1 || *n > MAX_SIZE)
+    {
+        printf("Invalid size! Enter a number between 1 and %d: ", MAX_SIZE);
+        *n = readNumber();
+    }
+
+    for (int i = 0; i < *n; i++)
+    {
+        arr[i] = (rand() % (MAX_VALUE - MIN_VALUE + 1)) + MIN_VALUE;
+    }
+    printf("Random array generated successfully!\n");
 }
 
 // Display an array
 void printArray(int arr[], int n)
 {
-    // Write your code here
+    int limit = (n > 20) ? 20 : n;
+
+    for (int i = 0; i < limit; i++)
+        printf("%d ", arr[i]);
+
+    if (n > 20)
+        printf("...");
+
+    printf("\nTotal Elements: %d\n", n);
 }
 
 // View the current array
 void viewCurrentArray(int arr[], int n, int arrayExists)
 {
-    // Write your code here
+    if (arrayExists == 1)
+    {
+        printArray(arr, n);
+    }
+    else
+    {
+        printf("No array has been generated yet!\n");
+    }
 }
 
 /* ============================================
