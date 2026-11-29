@@ -5,8 +5,8 @@
 #define MAX_SIZE 500
 #define MIN_VALUE 1
 #define MAX_VALUE 1000
-#define ALGORITHM_COUNT 6
-#define MAX_ALGORITHMS 6
+#define ALGORITHM_COUNT 8
+#define MAX_ALGORITHMS 8
 
 struct Metrics
 {
@@ -26,10 +26,99 @@ struct AlgorithmInfo algorithms[MAX_ALGORITHMS] = {
     {"Bubble Sort", "O(n)", "O(n^2)", "O(n^2)", "O(1)"},
     {"Selection Sort", "O(n^2)", "O(n^2)", "O(n^2)", "O(1)"},
     {"Insertion Sort", "O(n)", "O(n^2)", "O(n^2)", "O(1)"},
-    {"Merge Sort", "O(n log n)", "O(n log n)", "O(n log n)", "O(n)"},
+    {"Merge Sort (Array)", "O(n log n)", "O(n log n)", "O(n log n)", "O(n)"},
+    {"Merge Sort (Linked List)", "O(n log n)", "O(n log n)", "O(n log n)", "O(n)"},
     {"Quick Sort", "O(n log n)", "O(n log n)", "O(n^2)", "O(log n) avg"},
-    {"Heap Sort", "O(n log n)", "O(n log n)", "O(n log n)", "O(1)"}};
+    {"Heap Sort", "O(n log n)", "O(n log n)", "O(n log n)", "O(1)"},
+    {"Radix Sort", "O(d(n+10))", "O(d(n+10))", "O(d(n+10))", "O(n+10)"}};
 
+/* ---------- Stack (used by Iterative Quick Sort) ---------- */
+struct Stack
+{
+    int items[MAX_SIZE * 2];
+    int top;
+};
+
+void initializeStack(struct Stack *s)
+{
+    s->top = -1;
+}
+
+int isStackEmpty(struct Stack *s)
+{
+    return s->top == -1;
+}
+
+int isStackFull(struct Stack *s)
+{
+    return s->top == MAX_SIZE * 2 - 1;
+}
+
+void push(struct Stack *s, int value)
+{
+    if (!isStackFull(s))
+        s->items[++s->top] = value;
+}
+
+int pop(struct Stack *s)
+{
+    if (isStackEmpty(s))
+        return -1;
+
+    return s->items[s->top--];
+}
+
+/* ---------- Queue (used by Radix Sort) ---------- */
+
+typedef struct
+{
+    int items[MAX_SIZE];
+    int front;
+    int rear;
+    int count;
+} Queue;
+
+void initializeQueue(Queue *q)
+{
+    q->front = 0;
+    q->rear = -1;
+    q->count = 0;
+}
+
+int isQueueEmpty(Queue *q)
+{
+    return q->count == 0;
+}
+
+int isQueueFull(Queue *q)
+{
+    return q->count == MAX_SIZE;
+}
+
+void enqueue(Queue *q, int value)
+{
+    if (isQueueFull(q))
+        return;
+
+    q->rear = (q->rear + 1) % MAX_SIZE;
+    q->items[q->rear] = value;
+    q->count++;
+}
+
+int dequeue(Queue *q)
+{
+    if (isQueueEmpty(q))
+        return -1;
+
+    int value = q->items[q->front];
+
+    q->front = (q->front + 1) % MAX_SIZE;
+    q->count--;
+
+    return value;
+}
+
+/* ---------- Helper Functions ---------- */
 int readNumber()
 {
     int number;
@@ -154,7 +243,7 @@ void insertionSort(int arr[], int n, struct Metrics *m)
 }
 
 /* ============================================
-   PERSON 6: MERGE SORT
+   PERSON 6: MERGE SORT(Array)
    ============================================ */
 
 // Merge two sorted parts
@@ -174,6 +263,157 @@ void mergeSort(int arr[], int n, struct Metrics *m)
 {
     // Write your code here
 }
+/* ============================================
+   PERSON 1: MERGE SORT(linked List)
+   ============================================ */
+typedef struct Node
+{
+    int data;
+    struct Node *next;
+} Node;
+/* Create a new Linked List node. */
+Node *createNode(int value)
+{
+    Node *newNode = (Node *)malloc(sizeof(Node));
+
+    if (newNode == NULL)
+        return NULL;
+
+    newNode->data = value;
+    newNode->next = NULL;
+
+    return newNode;
+}
+/* Split the Linked List into two halves. */
+Node *splitList(Node *head)
+{
+    Node *slow = head;
+    Node *fast = head->next;
+
+    while (fast != NULL && fast->next != NULL)
+    {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+
+    Node *secondHalf = slow->next;
+    slow->next = NULL;
+
+    return secondHalf;
+}
+/* Merge two sorted Linked Lists. */
+Node *mergeLists(Node *a, Node *b, struct Metrics *m)
+{
+    Node dummy;
+    Node *tail = &dummy;
+
+    dummy.next = NULL;
+
+    while (a != NULL && b != NULL)
+    {
+        if (m != NULL)
+            m->comparisons++;
+
+        if (a->data <= b->data)
+        {
+            tail->next = a;
+            a = a->next;
+        }
+        else
+        {
+            tail->next = b;
+            b = b->next;
+        }
+
+        tail = tail->next;
+
+        if (m != NULL)
+            m->assignments++;
+    }
+
+    if (a != NULL)
+        tail->next = a;
+    else
+        tail->next = b;
+
+    if (m != NULL)
+        m->assignments++;
+
+    return dummy.next;
+}
+/* Recursively sort the Linked List. */
+Node *mergeSortLinkedList(Node *head, struct Metrics *m)
+{
+    if (head == NULL || head->next == NULL)
+        return head;
+
+    Node *secondHalf = splitList(head);
+
+    head = mergeSortLinkedList(head, m);
+    secondHalf = mergeSortLinkedList(secondHalf, m);
+
+    return mergeLists(head, secondHalf, m);
+}
+
+/* Convert the array to a Linked List, sort it, and copy the result back. */
+void mergeSortLinkedListArray(int arr[], int n, struct Metrics *m)
+{
+    Node *head = NULL;
+    Node *tail = NULL;
+
+    /* Build the Linked List from the array. */
+    for (int i = 0; i < n; i++)
+    {
+        Node *newNode = createNode(arr[i]);
+
+        if (newNode == NULL)
+        {
+            printf("Memory allocation failed! Linked List Merge Sort was not completed.\n");
+
+            while (head != NULL)
+            {
+                Node *temp = head;
+                head = head->next;
+                free(temp);
+            }
+
+            return;
+        }
+
+        if (head == NULL)
+            head = newNode;
+        else
+            tail->next = newNode;
+
+        tail = newNode;
+
+        if (m != NULL)
+            m->assignments++;
+    }
+
+    /* Sort the Linked List. */
+    head = mergeSortLinkedList(head, m);
+
+    /* Copy the sorted values back into the array. */
+    Node *current = head;
+
+    for (int i = 0; i < n && current != NULL; i++)
+    {
+        arr[i] = current->data;
+        current = current->next;
+
+        if (m != NULL)
+            m->assignments++;
+    }
+
+    /* Free all Linked List nodes. */
+    while (head != NULL)
+    {
+        Node *temp = head;
+        head = head->next;
+        free(temp);
+    }
+}
 
 /* ============================================
    PERSON 7: QUICK SORT
@@ -181,12 +421,6 @@ void mergeSort(int arr[], int n, struct Metrics *m)
 
 // Partition function
 int partitionArray(int arr[], int low, int high, struct Metrics *m)
-{
-    // Write your code here
-}
-
-// Recursive Quick Sort
-void quickSortRecursive(int arr[], int low, int high, struct Metrics *m)
 {
     // Write your code here
 }
@@ -214,6 +448,18 @@ void heapSort(int arr[], int n, struct Metrics *m)
 }
 
 /* ============================================
+   PERSON 2: Radix SORT
+   ============================================ */
+int getMaxValue(int arr[], int n)
+{
+    // Write your code here
+}
+void radixSort(int arr[], int n, struct Metrics *m)
+{
+    // Write your code here
+}
+
+/* ============================================
    PERSON 9: PERFORMANCE & COMPARISON
    ============================================ */
 
@@ -225,20 +471,33 @@ void runAlgorithm(int arr[], int n, int choice, struct Metrics *m)
     case 0:
         bubbleSort(arr, n, m);
         break;
+
     case 1:
         selectionSort(arr, n, m);
         break;
+
     case 2:
         insertionSort(arr, n, m);
         break;
+
     case 3:
         mergeSort(arr, n, m);
         break;
+
     case 4:
+        mergeSortLinkedListArray(arr, n, m);
+        break;
+
+    case 5:
         quickSort(arr, n, m);
         break;
-    case 5:
+
+    case 6:
         heapSort(arr, n, m);
+        break;
+
+    case 7:
+        radixSort(arr, n, m);
         break;
     }
 }
