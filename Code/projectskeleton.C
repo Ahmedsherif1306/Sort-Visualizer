@@ -67,56 +67,6 @@ int pop(struct Stack *s)
     return s->items[s->top--];
 }
 
-/* ---------- Queue (used by Radix Sort) ---------- */
-
-typedef struct
-{
-    int items[MAX_SIZE];
-    int front;
-    int rear;
-    int count;
-} Queue;
-
-void initializeQueue(Queue *q)
-{
-    q->front = 0;
-    q->rear = -1;
-    q->count = 0;
-}
-
-int isQueueEmpty(Queue *q)
-{
-    return q->count == 0;
-}
-
-int isQueueFull(Queue *q)
-{
-    return q->count == MAX_SIZE;
-}
-
-void enqueue(Queue *q, int value)
-{
-    if (isQueueFull(q))
-        return;
-
-    q->rear = (q->rear + 1) % MAX_SIZE;
-    q->items[q->rear] = value;
-    q->count++;
-}
-
-int dequeue(Queue *q)
-{
-    if (isQueueEmpty(q))
-        return -1;
-
-    int value = q->items[q->front];
-
-    q->front = (q->front + 1) % MAX_SIZE;
-    q->count--;
-
-    return value;
-}
-
 /* ---------- Helper Functions ---------- */
 int readNumber()
 {
