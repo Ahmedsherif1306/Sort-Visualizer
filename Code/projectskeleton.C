@@ -5,8 +5,8 @@
 #define MAX_SIZE 500
 #define MIN_VALUE 1
 #define MAX_VALUE 1000
-#define ALGORITHM_COUNT 8
-#define MAX_ALGORITHMS 8
+#define ALGORITHM_COUNT 7
+#define MAX_ALGORITHMS 7
 
 struct Metrics
 {
@@ -29,8 +29,7 @@ struct AlgorithmInfo algorithms[MAX_ALGORITHMS] = {
     {"Merge Sort (Array)", "O(n log n)", "O(n log n)", "O(n log n)", "O(n)"},
     {"Merge Sort (Linked List)", "O(n log n)", "O(n log n)", "O(n log n)", "O(n)"},
     {"Quick Sort", "O(n log n)", "O(n log n)", "O(n^2)", "O(log n) avg"},
-    {"Heap Sort", "O(n log n)", "O(n log n)", "O(n log n)", "O(1)"},
-    {"Radix Sort", "O(d(n+10))", "O(d(n+10))", "O(d(n+10))", "O(n+10)"}};
+    {"Heap Sort", "O(n log n)", "O(n log n)", "O(n log n)", "O(1)"}};
 
 /* ---------- Stack (used by Iterative Quick Sort) ---------- */
 struct Stack
@@ -217,55 +216,166 @@ void viewCurrentArray(int arr[], int n, int arrayExists)
     }
 }
 
-/* ============================================
-   PERSON 4: BUBBLE SORT & SELECTION SORT
-   ============================================ */
-
 // Bubble Sort
 void bubbleSort(int arr[], int n, struct Metrics *m)
 {
-    // Write your code here
+    for (int i = 0; i < n - 1; i++)
+    {
+        int swapped = 0;
+
+        for (int j = 0; j < n - i - 1; j++)
+        {
+            if (m != NULL)
+                m->comparisons++;
+
+            if (arr[j] > arr[j + 1])
+            {
+                swap(&arr[j], &arr[j + 1], m);
+                swapped = 1;
+            }
+        }
+
+        if (!swapped)
+            break;
+    }
 }
 
 // Selection Sort
 void selectionSort(int arr[], int n, struct Metrics *m)
 {
-    // Write your code here
+    for (int i = 0; i < n - 1; i++)
+    {
+        int minIndex = i;
+
+        for (int j = i + 1; j < n; j++)
+        {
+            if (m != NULL)
+                m->comparisons++;
+
+            if (arr[j] < arr[minIndex])
+                minIndex = j;
+        }
+
+        if (minIndex != i)
+            swap(&arr[i], &arr[minIndex], m);
+    }
 }
 
-/* ============================================
-   PERSON 5: INSERTION SORT
-   ============================================ */
-
+// INSERTION SORT
 void insertionSort(int arr[], int n, struct Metrics *m)
 {
-    // Write your code here
+    for (int i = 1; i < n; i++)
+    {
+        int j = i;
+
+        while (j > 0)
+        {
+            if (m != NULL)
+                m->comparisons++;
+
+            if (arr[j - 1] > arr[j])
+            {
+                if (m != NULL)
+                {
+                    swapElements(&arr[j], &arr[j - 1], m);
+                }
+                else
+                {
+                    int temp = arr[j];
+                    arr[j] = arr[j - 1];
+                    arr[j - 1] = temp;
+                }
+
+                j--;
+            }
+            else
+            {
+                break;
+            }
+        }
+    }
 }
 
-/* ============================================
-   PERSON 6: MERGE SORT(Array)
-   ============================================ */
-
-// Merge two sorted parts
+// MERGE SORT(array)
 void merge(int arr[], int left, int mid, int right, struct Metrics *m)
 {
-    // Write your code here
+    int n1 = mid - left + 1; // size of the left part
+    int n2 = right - mid;    // size of the right part
+
+    // Temporary arrays (merge() is not recursive, so this is safe)
+    int L[MAX_SIZE], R[MAX_SIZE];
+
+    // Copy data into the temporary arrays
+    for (int i = 0; i < n1; i++)
+    {
+        L[i] = arr[left + i];
+        if (m != NULL)
+            m->assignments++;
+    }
+    for (int j = 0; j < n2; j++)
+    {
+        R[j] = arr[mid + 1 + j];
+        if (m != NULL)
+            m->assignments++;
+    }
+
+    int i = 0, j = 0, k = left;
+
+    // Merge the temporary arrays back into arr[left..right]
+    while (i < n1 && j < n2)
+    {
+        if (m != NULL)
+            m->comparisons++; // comparison between two array values
+
+        if (L[i] <= R[j])
+            arr[k++] = L[i++];
+        else
+            arr[k++] = R[j++];
+
+        if (m != NULL)
+            m->assignments++; // write to arr
+    }
+
+    // Copy the remaining elements of L[], if any
+    while (i < n1)
+    {
+        arr[k++] = L[i++];
+        if (m != NULL)
+            m->assignments++;
+    }
+
+    // Copy the remaining elements of R[], if any
+    while (j < n2)
+    {
+        arr[k++] = R[j++];
+        if (m != NULL)
+            m->assignments++;
+    }
 }
 
 // Recursive Merge Sort
 void mergeSortRecursive(int arr[], int left, int right, struct Metrics *m)
 {
-    // Write your code here
+    if (left < right)
+    {
+        int mid = left + (right - left) / 2;
+
+        mergeSortRecursive(arr, left, mid, m);      // sort left half
+        mergeSortRecursive(arr, mid + 1, right, m); // sort right half
+        merge(arr, left, mid, right, m);            // combine both halves
+    }
 }
 
 // Main Merge Sort function
 void mergeSort(int arr[], int n, struct Metrics *m)
 {
-    // Write your code here
+    if (n <= 1)
+        return;
+
+    mergeSortRecursive(arr, 0, n - 1, m);
 }
-/* ============================================
-   PERSON 1: MERGE SORT(linked List)
-   ============================================ */
+
+// MERGE SORT(linked List)
 typedef struct Node
 {
     int data;
@@ -415,53 +525,119 @@ void mergeSortLinkedListArray(int arr[], int n, struct Metrics *m)
     }
 }
 
-/* ============================================
-   PERSON 7: QUICK SORT
-   ============================================ */
+// PERSON 7: QUICK SORT
 
 // Partition function
 int partitionArray(int arr[], int low, int high, struct Metrics *m)
 {
-    // Write your code here
+    int pivot = arr[high];
+    int i = low - 1;
+
+    for (int j = low; j < high; j++)
+    {
+        if (m != NULL)
+            m->comparisons++;
+
+        if (arr[j] < pivot)
+        {
+            i++;
+            swap(&arr[i], &arr[j], m);
+        }
+    }
+
+    swap(&arr[i + 1], &arr[high], m);
+
+    return i + 1;
 }
 
 // Main Quick Sort function
 void quickSort(int arr[], int n, struct Metrics *m)
 {
-    // Write your code here
+    struct Stack s;
+    initializeStack(&s);
+
+    if (n <= 1)
+        return;
+
+    push(&s, 0);
+    push(&s, n - 1);
+
+    while (!isStackEmpty(&s))
+    {
+        int high = pop(&s);
+        int low = pop(&s);
+
+        int pivot = partitionArray(arr, low, high, m);
+
+        if (pivot - 1 > low)
+        {
+            push(&s, low);
+            push(&s, pivot - 1);
+        }
+
+        if (pivot + 1 < high)
+        {
+            push(&s, pivot + 1);
+            push(&s, high);
+        }
+    }
 }
 
-/* ============================================
-   PERSON 8: HEAP SORT
-   ============================================ */
+// PERSON 8: HEAP SORT
 
 // Maintain Max Heap
 void heapify(int arr[], int n, int i, struct Metrics *m)
 {
-    // Write your code here
+    int largest = i;
+    int left = 2 * i + 1;
+    int right = 2 * i + 2;
+
+    if (left < n)
+    {
+        m->comparisons++;
+        if (arr[left] > arr[largest])
+            largest = left;
+    }
+
+    if (right < n)
+    {
+        m->comparisons++;
+        if (arr[right] > arr[largest])
+            largest = right;
+    }
+
+    if (largest != i)
+    {
+        swapElements(&arr[i], &arr[largest], m);
+        heapify(arr, n, largest, m);
+    }
 }
 
 // Heap Sort
 void heapSort(int arr[], int n, struct Metrics *m)
 {
-    // Write your code here
+    struct Metrics unused;
+
+    /* measureTime() passes NULL, so count into a local struct in that case. */
+    if (m == NULL)
+    {
+        resetMetrics(&unused);
+        m = &unused;
+    }
+
+    /* Build the Max Heap. */
+    for (int i = n / 2 - 1; i >= 0; i--)
+        heapify(arr, n, i, m);
+
+    /* Move the current maximum to the end, then restore the heap. */
+    for (int i = n - 1; i > 0; i--)
+    {
+        swapElements(&arr[0], &arr[i], m);
+        heapify(arr, i, 0, m);
+    }
 }
 
-/* ============================================
-   PERSON 2: Radix SORT
-   ============================================ */
-int getMaxValue(int arr[], int n)
-{
-    // Write your code here
-}
-void radixSort(int arr[], int n, struct Metrics *m)
-{
-    // Write your code here
-}
-
-/* ============================================
-   PERSON 9: PERFORMANCE & COMPARISON
-   ============================================ */
+// PERFORMANCE & COMPARISON
 
 // Run selected algorithm
 void runAlgorithm(int arr[], int n, int choice, struct Metrics *m)
@@ -494,10 +670,6 @@ void runAlgorithm(int arr[], int n, int choice, struct Metrics *m)
 
     case 6:
         heapSort(arr, n, m);
-        break;
-
-    case 7:
-        radixSort(arr, n, m);
         break;
     }
 }
@@ -536,13 +708,87 @@ void printResults(int arr[], int n, int choice, struct Metrics m, double time)
 // Display algorithm list
 void displayAlgorithms(void)
 {
-    // Write your code here
+    printf("\n========== Available Sorting Algorithms ==========\n");
+
+    for (int i = 0; i < ALGORITHM_COUNT; i++)
+    {
+        printf("%d. %s\n", i, algorithms[i].name);
+    }
 }
 
 // Comparison Mode
 void comparisonMode(int originalArray[], int n)
 {
-    // Write your code here
+    int count;
+    int choices[MAX_ALGORITHMS];
+    int temp[MAX_SIZE];
+    struct Metrics metrics;
+    double time;
+
+    // Display available algorithms
+    displayAlgorithms();
+
+    // Ask how many algorithms to compare
+    printf("\nHow many algorithms do you want to compare? ");
+    count = readNumber();
+
+    while (count < 2 || count > MAX_ALGORITHMS)
+    {
+        printf("Please enter a number between 2 and %d: ",
+               MAX_ALGORITHMS);
+        count = readNumber();
+    }
+
+    // Get algorithm choices
+    for (int i = 0; i < count; i++)
+    {
+        int duplicate;
+
+        do
+        {
+            duplicate = 0;
+
+            printf("Enter algorithm number (0-%d): ",
+                   ALGORITHM_COUNT - 1);
+
+            choices[i] = readNumber();
+
+            // Check if choice is valid
+            if (choices[i] < 0 || choices[i] >= ALGORITHM_COUNT)
+            {
+                printf("Invalid choice! Try again.\n");
+                duplicate = 1;
+            }
+            else
+            {
+                // Check for duplicate choices
+                for (int j = 0; j < i; j++)
+                {
+                    if (choices[i] == choices[j])
+                    {
+                        printf("You already selected this algorithm!\n");
+                        duplicate = 1;
+                        break;
+                    }
+                }
+            }
+
+        } while (duplicate == 1);
+    }
+
+    // Run and compare selected algorithms
+    for (int i = 0; i < count; i++)
+    {
+        copyArray(originalArray, temp, n);
+
+        resetMetrics(&metrics);
+
+        runAlgorithm(temp, n, choices[i], &metrics);
+
+        time = measureTime(originalArray, n, choices[i]);
+
+        printResults(temp, n, choices[i], metrics, time);
+    }
 }
 
 /* ============================================
