@@ -52,47 +52,47 @@ The project implements seven sorting algorithms, covering different sorting tech
 
 | # | Algorithm | Average Time | Worst Time |
 |---|---|---|---|
-| 1 | [Bubble Sort](code/bubble_sort.c) | O(n²) | O(n²) |
-| 2 | [Selection Sort](code/selection_sort.c) | O(n²) | O(n²) |
-| 3 | [Insertion Sort](code/insertion_sort.c) | O(n²) | O(n²) |
-| 4 | [Merge Sort (Array)](code/merge_sort_array.c) | O(n log n) | O(n log n) |
-| 5 | [Merge Sort (Linked List)](code/merge_sort_linked_list.c) | O(n log n) | O(n log n) |
-| 6 | [Quick Sort](code/quick_sort.c) | O(n log n) | O(n²) |
-| 7 | [Heap Sort](code/heap_sort.c) | O(n log n) | O(n log n) |
+| 1 | [Bubble Sort](Code/bubble_sort.c) | O(n²) | O(n²) |
+| 2 | [Selection Sort](Code/selection_sort.c) | O(n²) | O(n²) |
+| 3 | [Insertion Sort](Code/insertion_sort.c) | O(n²) | O(n²) |
+| 4 | [Merge Sort (Array)](Code/merge_sort_array.c) | O(n log n) | O(n log n) |
+| 5 | [Merge Sort (Linked List)](Code/merge_sort_linked_list.c) | O(n log n) | O(n log n) |
+| 6 | [Quick Sort](Code/quick_sort.c) | O(n log n) | O(n²) |
+| 7 | [Heap Sort](Code/heap_sort.c) | O(n log n) | O(n log n) |
 
 ### Algorithm Overview
 
-**1. [Bubble Sort](code/bubble_sort.c)**
+**1. [Bubble Sort](Code/bubble_sort.c)**
 - Repeatedly compares adjacent elements.
 - Swaps elements when they are in the wrong order.
 - Simple to understand and implement.
 
-**2. [Selection Sort](code/selection_sort.c)**
+**2. [Selection Sort](Code/selection_sort.c)**
 - Finds the minimum element in the unsorted portion.
 - Places it in its correct position.
 - Performs fewer swaps than Bubble Sort.
 
-**3. [Insertion Sort](code/insertion_sort.c)**
+**3. [Insertion Sort](Code/insertion_sort.c)**
 - Builds the sorted array one element at a time.
 - Inserts each element into its correct position.
 - Efficient for small or nearly sorted arrays.
 
-**4. [Merge Sort (Array)](code/merge_sort_array.c)**
+**4. [Merge Sort (Array)](Code/merge_sort_array.c)**
 - Uses the Divide and Conquer technique.
 - Divides the array into smaller subarrays.
 - Merges sorted subarrays to produce the final result.
 
-**5. [Merge Sort (Linked List)](code/merge_sort_linked_list.c)**
+**5. [Merge Sort (Linked List)](Code/merge_sort_linked_list.c)**
 - Applies the Merge Sort technique to linked lists.
 - Splits the list into smaller parts.
 - Merges sorted linked lists efficiently.
 
-**6. [Quick Sort](code/quick_sort.c)**
+**6. [Quick Sort](Code/quick_sort.c)**
 - Selects a pivot element.
 - Partitions the array around the pivot.
 - Recursively sorts the resulting partitions.
 
-**7. [Heap Sort](code/heap_sort.c)**
+**7. [Heap Sort](Code/heap_sort.c)**
 - Uses a Binary Heap data structure.
 - Builds a Max Heap.
 - Repeatedly extracts the maximum element to produce a sorted array.
