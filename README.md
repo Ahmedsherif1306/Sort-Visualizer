@@ -1,122 +1,133 @@
-# Sorting Algorithm Explorer
+# SortLab — Sorting Algorithm Explorer
 
-A C-based project designed to explore, execute, and compare different sorting algorithms while analyzing their performance through operation counting and time measurement.
+An interactive platform designed to make sorting algorithms easier to understand, visualize, and compare.
 
-## Overview
+**Understand · Visualize · Compare**
 
-Sorting Algorithm Explorer is a command-line application that allows users to experiment with different sorting algorithms, understand how they work, and evaluate their efficiency.
+## Live Demo
 
-The project focuses on comparing algorithm performance using metrics such as comparisons, swaps, assignments, and execution time.
+[**Explore SortLab**](https://ahmedsherif1306.github.io/Sort-Visualizer/)
+
+## About the Project
+
+SortLab is an interactive educational website that helps students understand how sorting algorithms work through visual demonstrations and hands-on experiments.
+
+Users can explore algorithm execution step by step, experiment with custom arrays, and compare the performance of different sorting algorithms.
 
 ## Features
 
-- **Random Array Generation:** Generate arrays containing random integers.
-- **Single Algorithm Mode:** Choose and execute a specific sorting algorithm.
-- **Comparison Mode:** Run and compare multiple sorting algorithms on the same dataset.
-- **Array Visualization in Terminal:** Display the current array and sorted results.
-- **Performance Analysis:** Track the number of operations performed by each algorithm.
-- **Execution Time Measurement:** Measure the time taken by sorting algorithms.
-- **Ascending Order:** Sort elements in ascending order.
+### 1. Algorithm Learning
+- Explore sorting algorithms through interactive lessons.
+- Understand how each algorithm works.
+- View pseudocode and complexity analysis.
+- Follow animated, step-by-step execution.
+- Control the visualization using playback controls.
 
-## Sorting Algorithms
+### 2. Interactive Sorting Playground
+- Choose a sorting algorithm.
+- Generate random arrays automatically.
+- Enter custom array values.
+- Adjust animation speed.
+- Play, pause, step through, and reset the visualization.
+- Support for arrays containing up to 500 elements.
 
-The project implements six sorting algorithms:
+### 3. Algorithm Performance Metrics
 
-| Algorithm | Average Time Complexity | Worst Time Complexity |
-|---|---|---|
-| Bubble Sort | O(n²) | O(n²) |
-| Selection Sort | O(n²) | O(n²) |
-| Insertion Sort | O(n²) | O(n²) |
-| Merge Sort | O(n log n) | O(n log n) |
-| Quick Sort | O(n log n) | O(n²) |
-| Heap Sort | O(n log n) | O(n log n) |
+Track algorithm performance through four metrics:
 
-## Performance Metrics
+- **Comparisons:** Number of element comparisons.
+- **Swaps:** Number of element swaps.
+- **Assignments:** Number of value assignments.
+- **Total Operations:** Combined operation count.
 
-The application evaluates algorithm performance using:
+### 4. Algorithm Comparison
+- Compare multiple sorting algorithms.
+- Run algorithms using identical copies of the same input array.
+- Observe and compare execution times.
+- Understand differences in algorithm performance.
 
-- **Comparisons:** Number of comparisons between elements.
-- **Swaps:** Number of element exchanges.
-- **Assignments:** Number of assignment operations.
-- **Total Operations:** Sum of comparisons, swaps, and assignments.
-- **Execution Time:** Time required to complete the sorting process.
+##  Sorting Algorithms Implemented
 
-## Technologies Used
+The project implements seven sorting algorithms, covering different sorting techniques and data structures.
 
-- C Programming Language
-- Standard C Libraries:
-  - `stdio.h`
-  - `stdlib.h`
-  - `time.h`
+| # | Algorithm | Average Time | Worst Time |
+|---|---|---|---|
+| 1 | [Bubble Sort](code/bubble_sort.c) | O(n²) | O(n²) |
+| 2 | [Selection Sort](code/selection_sort.c) | O(n²) | O(n²) |
+| 3 | [Insertion Sort](code/insertion_sort.c) | O(n²) | O(n²) |
+| 4 | [Merge Sort (Array)](code/merge_sort_array.c) | O(n log n) | O(n log n) |
+| 5 | [Merge Sort (Linked List)](code/merge_sort_linked_list.c) | O(n log n) | O(n log n) |
+| 6 | [Quick Sort](code/quick_sort.c) | O(n log n) | O(n²) |
+| 7 | [Heap Sort](code/heap_sort.c) | O(n log n) | O(n log n) |
 
-## Data Structures
+### Algorithm Overview
 
-The project uses:
+**1. [Bubble Sort](code/bubble_sort.c)**
+- Repeatedly compares adjacent elements.
+- Swaps elements when they are in the wrong order.
+- Simple to understand and implement.
 
-- **Arrays:** Store and manipulate the elements being sorted.
-- **Structures (`struct`):** Organize algorithm information and performance metrics.
+**2. [Selection Sort](code/selection_sort.c)**
+- Finds the minimum element in the unsorted portion.
+- Places it in its correct position.
+- Performs fewer swaps than Bubble Sort.
 
-## Getting Started
+**3. [Insertion Sort](code/insertion_sort.c)**
+- Builds the sorted array one element at a time.
+- Inserts each element into its correct position.
+- Efficient for small or nearly sorted arrays.
 
-### Prerequisites
+**4. [Merge Sort (Array)](code/merge_sort_array.c)**
+- Uses the Divide and Conquer technique.
+- Divides the array into smaller subarrays.
+- Merges sorted subarrays to produce the final result.
 
-- GCC Compiler
-- Visual Studio Code (or any C IDE)
+**5. [Merge Sort (Linked List)](code/merge_sort_linked_list.c)**
+- Applies the Merge Sort technique to linked lists.
+- Splits the list into smaller parts.
+- Merges sorted linked lists efficiently.
 
-### Installation
+**6. [Quick Sort](code/quick_sort.c)**
+- Selects a pivot element.
+- Partitions the array around the pivot.
+- Recursively sorts the resulting partitions.
 
-1. Clone the repository:
+**7. [Heap Sort](code/heap_sort.c)**
+- Uses a Binary Heap data structure.
+- Builds a Max Heap.
+- Repeatedly extracts the maximum element to produce a sorted array.
 
-   ```bash
-   git clone https://github.com/USERNAME/REPOSITORY-NAME.git
-   ```
+##  Project Objectives
 
-2. Navigate to the project directory:
+- Simplify the understanding of sorting algorithms.
+- Connect theoretical concepts with practical implementation.
+- Demonstrate algorithm execution visually.
+- Help students understand time complexity and performance.
+- Encourage experimentation and analytical thinking.
 
-   ```bash
-   cd REPOSITORY-NAME
-   ```
+##  Academic Information
 
-3. Compile the source code:
+| Field | Details |
+|---|---|
+| University | Mansoura University |
+| Faculty | Faculty of Engineering |
+| Department | Computers and Control Systems |
+| Academic Year | Second Year |
+| Project Supervisor | Dr. Sarah Ayyad |
 
-   ```bash
-   gcc main.c -o sorting_explorer
-   ```
+##  Team Members
 
-4. Run the application:
+This project was developed by a team of second-year engineering students at Mansoura University.
 
-   ```bash
-   ./sorting_explorer
-   ```
+1. Ahmed Sherif Gomaa
+2. Ahmed Aid Mohamed
+3. Ali Mohamed Abdelfattah
+4. Ammar Ahmed ElSayed
+5. Omar Ahmed Ramadan
+6. Mohamed Sameh Kiwan
+7. Mohamed Sherif Abdelghany
+8. Mohamed Mostafa ElSayed
+9. Walid Khaled ElSayed
+10. Yehia Khaled Mohamed
 
-   On Windows:
-
-   ```bash
-   sorting_explorer.exe
-   ```
-
-## Application Menu
-
-The application provides the following options:
-
-1. Single Algorithm Mode
-2. Comparison Mode
-3. View Current Array
-4. Generate New Array
-5. Exit
-
-## Project Objectives
-
-- Understand the implementation of fundamental sorting algorithms.
-- Apply Data Structures concepts using C.
-- Analyze and compare algorithmic time complexity.
-- Understand the relationship between theoretical complexity and practical performance.
-- Practice modular programming and code organization.
-
-## Contributors
-
-Developed as a collaborative Data Structures and Algorithms project.
-
-## License
-
-This project is intended for educational purposes.
+**Under the supervision of Dr. Sarah Ayyad.**
