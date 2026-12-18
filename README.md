@@ -59,7 +59,7 @@ The project implements eight sorting algorithms, covering different sorting tech
 | 5 | [Merge Sort (Linked List)](Code/merge_sort_linked_list.c) | O(n log n) | O(n log n) |
 | 6 | [Quick Sort](Code/quick_sort.c) | O(n log n) | O(n²) |
 | 7 | [Heap Sort](Code/heap_sort.c) | O(n log n) | O(n log n) |
-| 8 | Radix Sort (Queue) | O(d × (n + 10)) | O(d × (n + 10)) |
+| 8 | [Radix Sort](Code/radix_sort.c) | O(d × (n + 10)) | O(d × (n + 10)) |
 
 ### Algorithm Overview
 
@@ -98,7 +98,7 @@ The project implements eight sorting algorithms, covering different sorting tech
 - Builds a Max Heap.
 - Repeatedly extracts the maximum element to produce a sorted array.
 
-**8. [Radix Sort (Queue)](Code/radix_sort.c)**
+**8. [Radix Sort](Code/radix_sort.c)**
 
 - Uses the Radix Sort technique to sort numbers digit by digit.
 - Distributes elements into ten FIFO queues (0–9) based on the current digit.
