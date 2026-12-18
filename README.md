@@ -48,7 +48,7 @@ Track algorithm performance through four metrics:
 
 ##  Sorting Algorithms Implemented
 
-The project implements seven sorting algorithms, covering different sorting techniques and data structures.
+The project implements eight sorting algorithms, covering different sorting techniques and data structures.
 
 | # | Algorithm | Average Time | Worst Time |
 |---|---|---|---|
@@ -59,6 +59,7 @@ The project implements seven sorting algorithms, covering different sorting tech
 | 5 | [Merge Sort (Linked List)](Code/merge_sort_linked_list.c) | O(n log n) | O(n log n) |
 | 6 | [Quick Sort](Code/quick_sort.c) | O(n log n) | O(n²) |
 | 7 | [Heap Sort](Code/heap_sort.c) | O(n log n) | O(n log n) |
+| 8 | Radix Sort (Queue) | O(d × (n + 10)) | O(d × (n + 10)) |
 
 ### Algorithm Overview
 
@@ -96,6 +97,14 @@ The project implements seven sorting algorithms, covering different sorting tech
 - Uses a Binary Heap data structure.
 - Builds a Max Heap.
 - Repeatedly extracts the maximum element to produce a sorted array.
+
+**8. [Radix Sort (Queue)](Code/radix_sort.c)**
+
+- Uses the Radix Sort technique to sort numbers digit by digit.
+- Distributes elements into ten FIFO queues (0–9) based on the current digit.
+- Collects elements from the queues in order after each pass.
+- Repeats the process from the least significant digit to the most significant digit.
+
 
 ##  Project Objectives
 
