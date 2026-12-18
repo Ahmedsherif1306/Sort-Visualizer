@@ -1146,6 +1146,10 @@ function renderLessonBars(el,event){
 
 el.innerHTML='';
 
+/* Keep the chart full-width; render Merge Sort subarrays in a separate row below it. */
+let oldSplit=el.nextElementSibling;
+if(oldSplit && oldSplit.classList.contains('merge-split-view')) oldSplit.remove();
+
 let arr=event.arr;
 let max=Math.max(...arr,1);
 
@@ -1192,6 +1196,37 @@ el.append(w);
 
 });
 
+/* Show the two temporary arrays below the chart without shrinking the bars. */
+if(event.parts){
+let split=document.createElement('div');
+split.className='merge-split-view';
+split.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin-top:12px;';
+[event.parts.left,event.parts.right].forEach((part,index)=>{
+let group=document.createElement('div');
+group.style.cssText='padding:12px;border:1px solid var(--line);border-radius:12px;min-width:0;background:var(--panel);';
+let heading=document.createElement('div');
+heading.textContent=index===0?'Left subarray':'Right subarray';
+heading.style.cssText='font-size:12px;color:var(--muted);margin-bottom:9px;font-weight:600;';
+group.append(heading);
+let values=document.createElement('div');
+values.style.cssText='display:flex;gap:6px;flex-wrap:wrap;';
+part.forEach(value=>{
+let cell=document.createElement('span');
+cell.textContent=value;
+cell.style.cssText='min-width:30px;padding:8px 10px;text-align:center;border-radius:7px;background:var(--panel2);font-weight:700;';
+values.append(cell);
+});
+if(!part.length){
+let empty=document.createElement('span');
+empty.textContent='—';
+empty.style.cssText='color:var(--muted);padding:8px 2px;';
+values.append(empty);
+}
+group.append(values);
+split.append(group);
+});
+el.insertAdjacentElement('afterend',split);
+}
 }
 
 /* Dynamic Learning Legend */
@@ -1668,9 +1703,31 @@ else if(type==='merge'||type==='linked'){
 
 function mergeSort(l,r){
 
-if(l>=r)return;
+if(l>=r){
+if(type==='merge'){
+snap(
+`Subarray contains one element: ${a[l]}. It is already sorted.`,
+[l],
+1,
+[],
+{parts:{left:[a[l]],right:[]}}
+);
+}
+return;
+}
 
 let m=Math.floor((l+r)/2);
+
+/* Make the divide phase visible before recursively sorting either half. */
+if(type==='merge'){
+snap(
+`Divide the array into left [${a.slice(l,m+1).join(', ')}] and right [${a.slice(m+1,r+1).join(', ')}]`,
+Array.from({length:r-l+1},(_,x)=>l+x),
+2,
+[],
+{parts:{left:a.slice(l,m+1),right:a.slice(m+1,r+1)}}
+);
+}
 
 mergeSort(l,m);
 mergeSort(m+1,r);
