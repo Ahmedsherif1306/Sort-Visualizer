@@ -8,8 +8,8 @@
 #define MAX_SIZE 500
 #define MIN_VALUE 1
 #define MAX_VALUE 1000
-#define ALGORITHM_COUNT 7
-#define MAX_ALGORITHMS 7
+#define ALGORITHM_COUNT 8
+#define MAX_ALGORITHMS 8
 
 struct Metrics
 {
@@ -62,6 +62,7 @@ int partitionArray(int arr[], int low, int high, struct Metrics *m);
 void quickSort(int arr[], int n, struct Metrics *m);
 void heapify(int arr[], int n, int i, struct Metrics *m);
 void heapSort(int arr[], int n, struct Metrics *m);
+void radixSort(int arr[], int n, struct Metrics *m);
 
 /* ---------- Performance & Comparison ---------- */
 void runAlgorithm(int arr[], int n, int choice, struct Metrics *m);
