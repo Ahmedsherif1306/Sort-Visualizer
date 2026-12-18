@@ -7,7 +7,8 @@ struct AlgorithmInfo algorithms[MAX_ALGORITHMS] = {
     {"Merge Sort (Array)", "O(n log n)", "O(n log n)", "O(n log n)", "O(n)"},
     {"Merge Sort (Linked List)", "O(n log n)", "O(n log n)", "O(n log n)", "O(n)"},
     {"Quick Sort", "O(n log n)", "O(n log n)", "O(n^2)", "O(log n) avg"},
-    {"Heap Sort", "O(n log n)", "O(n log n)", "O(n log n)", "O(1)"}};
+    {"Heap Sort", "O(n log n)", "O(n log n)", "O(n log n)", "O(1)"},
+{"Radix Sort", "O(d(n+10))", "O(d(n+10))", "O(d(n+10))", "O(n+10)"}};
 
 /* ---------- Stack (used by Iterative Quick Sort) ---------- */
 void initializeStack(struct Stack *s)

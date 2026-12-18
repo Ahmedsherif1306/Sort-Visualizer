@@ -34,6 +34,9 @@ void runAlgorithm(int arr[], int n, int choice, struct Metrics *m)
     case 6:
         heapSort(arr, n, m);
         break;
+    case 7:
+         radixSort(arr, n, m);
+         break;
     }
 }
 
